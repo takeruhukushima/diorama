@@ -1,34 +1,47 @@
 /* MAGI */
-:root {
-  --paper: #f6efdc;
-  --ink: #1c3b51;
-  --text: #221c15;
-  --muted: #6d5f4c;
-  --rule: #c9b18a;
-  color: var(--text);
-  background: var(--paper);
-  font: 1rem/1.85 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, 'Noto Serif JP', serif;
+.shade { position: fixed; inset: 0; cursor: default; }
+body:has(#menu[open]) main { visibility: hidden; }
+#menu::backdrop { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+main.sheet {
+  height: 100dvh;
+  overflow-wrap: anywhere;
 }
 
-body { margin: 0; }
-
-main {
-  box-sizing: border-box;
-  max-width: 44rem;
-  margin: 0 auto;
-  padding: clamp(28px, 8vh, 72px) 16px 96px;
+#open-menu {
+  min-height: 44px;
+  letter-spacing: .08em;
+  font-size: .94rem;
+  color: var(--ink);
 }
+#open-menu:hover { text-decoration: underline; text-underline-offset: .3em; }
+main .close { margin-left: auto; }
+#content { padding: 0 var(--gutter) calc(2rem + env(safe-area-inset-bottom)); }
+header { margin: 0 var(--gutter) 1.4rem; }
 
-header { margin-bottom: 2rem; }
-header img { display: block; margin: 1.6rem 0 .4rem; }
+.object {
+  display: grid;
+  place-items: center;
+  height: clamp(110px, 21dvh, 190px);
+  margin-bottom: 1.3rem;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at center, #fffdf7, #efe3caab);
+}
+.object img {
+  width: 62%;
+  height: clamp(82px, 16dvh, 148px);
+  object-fit: contain;
+  filter: drop-shadow(0 7px 7px #48290026);
+}
 
 h1 {
   margin: 0;
-  font-weight: 500;
-  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: clamp(1.32rem, 5.5vw, 1.7rem);
   line-height: 1.5;
   border-bottom: 1px solid var(--rule);
-  padding-bottom: .4em;
+  padding-bottom: .55em;
 }
 
 h2 {
@@ -40,15 +53,13 @@ h2 {
 }
 
 a { color: var(--ink); text-underline-offset: .25em; overflow-wrap: anywhere; }
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.back { font-size: .95rem; }
 
 .note { color: var(--muted); }
 .sub, .when { color: var(--muted); font-size: .88rem; }
 .pre { white-space: pre-line; }
 
 .profile { display: flex; gap: 1.2rem; align-items: center; margin-bottom: 1rem; }
-.profile img { border-radius: 50%; flex: none; box-shadow: 0 0 0 1px var(--rule); }
+.profile img { width: min(22vw, 88px); height: auto; border-radius: 50%; flex: none; box-shadow: 0 0 0 1px var(--rule); }
 .profile p { margin: 0; }
 .name { font-size: 1.3rem; }
 
@@ -79,13 +90,16 @@ ol.entries { counter-reset: n; }
 .links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
 
 /* 3lue-ch: 2ch のように質素に */
-body.board main { max-width: 52rem; }
-body.board { font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif; line-height: 1.7; }
-body.board h1 { font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif; }
+body.board #content { font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif; line-height: 1.7; }
+@media (min-width: 681px) {
+  body.board main { width: min(42rem, 100% - var(--left) - var(--right)); }
+}
 
 .auth { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; font-size: .9rem; margin: 0 0 1rem; }
-input, textarea, button { font: inherit; color: inherit; }
 input, textarea {
+  font: inherit;
+  color: inherit;
+  font-size: 1rem;
   box-sizing: border-box;
   background: #fffaf0;
   border: 1px solid var(--rule);
@@ -93,15 +107,15 @@ input, textarea {
   padding: .35em .5em;
 }
 .auth input { flex: 1 1 12rem; min-width: 0; }
-button {
+#content button {
   background: #efe4cc;
   border: 1px solid #a98f63;
   border-radius: 2px;
   padding: .3em .9em;
   cursor: pointer;
 }
-button:hover { background: #e6d6b4; }
-button:disabled { opacity: .5; cursor: not-allowed; }
+#content button:hover { background: #e6d6b4; }
+#content button:disabled { opacity: .5; cursor: not-allowed; }
 
 .post-form { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.4rem; }
 .post-form .row { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
@@ -127,8 +141,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .reply-dock {
   position: sticky;
   bottom: 0;
-  margin: 2rem -16px -96px;
-  padding: .8rem 16px calc(.8rem + env(safe-area-inset-bottom));
+  margin: 2rem calc(-1 * var(--gutter)) calc(-2rem - env(safe-area-inset-bottom));
+  padding: .8rem var(--gutter) calc(.8rem + env(safe-area-inset-bottom));
   background: var(--paper);
   border-top: 1px solid var(--rule);
 }
@@ -148,4 +162,18 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 /* MAGI */
 .more { display: block; margin: 1.2rem auto 0; }
 .more[hidden] { display: none; }
+/* /MAGI */
+/* MAGI */
+/* 各スレ・各レスから、Bluesky の該当投稿へ */
+.bsky {
+  padding: .25em 0;
+  color: var(--ink);
+  font-size: .8rem;
+  white-space: nowrap;
+  text-underline-offset: .2em;
+}
+.bsky::after { content: '↗'; content: '↗' / ''; margin-left: .15em; }
+.thread-list .meta { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 .9rem; }
+.thread-meta { margin: -.3rem 0 .4rem; }
+.thread-meta .bsky { font-size: .88rem; }
 /* /MAGI */

@@ -8,7 +8,9 @@
 ![江戸の書斎ジオラマ](public/edo-preview.webp)
 
 - 3D は素の [Three.js](https://threejs.org/)（React / R3F なし）。正射影カメラで、カーソルに少し追従します（`prefers-reduced-motion` では止まります）
-- ホバーでラベル、クリックで遷移。スマホは 1 回目のタップでラベル、2 回目で遷移
+- 最初は画面に書斎全体を表示。右下のボタンで拡大・縮小し、左上の家紋で全景に戻ります
+- ホバーでラベル、クリックで遷移。スマホは 1 回目のタップでラベルを表示し、同じモノかラベルをタップすると移動します
+- 右上の目次からも各ページを開けます。子ページは書斎を背景に、スマホでは下から、PC では右から表示します
 - WebGL が使えない・読み込めない・JavaScript が無効な環境では、テキストのリンク一覧を表示
 - 中身は AT Protocol の PDS から、ブラウザが直接読み込みます。サーバーはありません
 - [Void](https://void.cloud/)（Vite）で静的出力し、GitHub Pages に置いています
@@ -49,6 +51,7 @@ const articles: Record<string, string> = {
 
 - `#3lue-ch` が付いた、返信ではない投稿をスレとして扱います（Bluesky アプリから投稿したものも並びます）
 - 一覧と本文は Bluesky の公開 API（`searchPosts`、`getPostThread`）から取得します。閲覧にログインは不要です
+- 各スレ・各レスに、Bluesky の該当投稿へのリンクを付けています
 - AT Protocol OAuth でログインすると、スレ立て・返信ができます。投稿は本人の PDS に保存されます
   - 求める権限は `repo:app.bsky.feed.post?action=create`（投稿の作成）だけです
   - スレ立て時は本文末尾に `#3lue-ch` を自動で付けます
@@ -78,11 +81,14 @@ section.html        子ページ共通のひな形（ビルド時に各ページ
 site/pages.ts       モノ→ページの対応、子ページと client-metadata.json の生成
 src/main.ts         トップの初期化とフォールバック
 src/scene.ts        Three.js のシーン、ホバー・クリック判定
+src/menu.ts         トップと子ページで共通の目次
+src/study.css       書斎の全景、目次、子ページ共通のレイアウト
 src/section.ts      子ページの表示（PDS から取得）
 src/board.ts        3lue-ch 掲示板
 src/leaflet.ts      leaflet.pub の記事本文の描画
 src/atproto.ts      DID → PDS の解決、listRecords / getRecord
 public/edo.glb      ジオラマのモデル
+public/objects/     目次と子ページに表示する各モノの透過画像
 blender/            モデルを生成する Blender スクリプト
 ```
 

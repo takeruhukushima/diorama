@@ -1,5 +1,5 @@
 // MAGI
-import { CylinderGeometry, Mesh, OrthographicCamera, Raycaster, Vector2, Vector3, WebGLRenderer, type Object3D } from 'three';
+import { Box3, CylinderGeometry, Mesh, OrthographicCamera, Raycaster, Vector2, Vector3, WebGLRenderer, type Object3D } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
@@ -7,8 +7,8 @@ export async function mountRoom(
   canvas: HTMLCanvasElement,
   context: WebGL2RenderingContext,
   anchors: HTMLAnchorElement[],
-  label: HTMLElement,
-  menu: HTMLDetailsElement,
+  label: HTMLAnchorElement,
+  menu: HTMLDialogElement,
   gallery: HTMLElement,
 ) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -17,9 +17,12 @@ export async function mountRoom(
   if (!(camera instanceof OrthographicCamera)) throw new Error('Missing orthographic camera');
 
   const links = new Map<Object3D, HTMLAnchorElement>();
+  const centers = new Map<HTMLAnchorElement, Vector3>();
+  scene.updateMatrixWorld();
   for (const anchor of anchors) {
     const root = scene.getObjectByName(anchor.dataset.object!);
     if (!root) throw new Error(`Missing object: ${anchor.dataset.object}`);
+    centers.set(anchor, new Box3().setFromObject(root, true).getCenter(new Vector3()));
     if (root.name === 'dna_coil_device') {
       const helix = new Mesh(new CylinderGeometry(0.186, 0.186, 1.34, 16));
       helix.name = 'double_helix_hit_area';
@@ -67,20 +70,26 @@ export async function mountRoom(
 
   const ray = new Raycaster();
   const coordinate = new Vector2();
+  const projected = new Vector3();
   function hitTest(clientX: number, clientY: number, touch: boolean) {
     const bounds = canvas.getBoundingClientRect();
-    function pick(deltaX: number, deltaY: number) {
-      coordinate.set(
-        2 * (clientX + deltaX - bounds.left) / bounds.width - 1,
-        1 - 2 * (clientY + deltaY - bounds.top) / bounds.height,
-      );
-      ray.setFromCamera(coordinate, camera);
-      const [nearest] = ray.intersectObject(scene);
-      return nearest && links.get(nearest.object);
-    }
-    const direct = pick(0, 0);
+    coordinate.set(2 * (clientX - bounds.left) / bounds.width - 1, 1 - 2 * (clientY - bounds.top) / bounds.height);
+    ray.setFromCamera(coordinate, camera);
+    const [nearest] = ray.intersectObject(scene);
+    const direct = nearest && links.get(nearest.object);
     if (direct || !touch) return direct;
-    return pick(0, -6) ?? pick(0, 6) ?? pick(-6, 0) ?? pick(6, 0);
+    let closest: HTMLAnchorElement | undefined;
+    let radius = 22;
+    for (const [anchor, center] of centers) {
+      projected.copy(center).project(camera);
+      const distance = Math.hypot((projected.x - coordinate.x) * bounds.width / 2,
+        (projected.y - coordinate.y) * bounds.height / 2);
+      if (distance < radius) {
+        closest = anchor;
+        radius = distance;
+      }
+    }
+    return closest;
   }
 
   let selected: HTMLAnchorElement | undefined;
@@ -93,11 +102,19 @@ export async function mountRoom(
   function showLabel(anchor: HTMLAnchorElement, clientX: number, clientY: number, touch: boolean) {
     if (selected !== anchor) {
       selected = anchor;
-      label.textContent = anchor.dataset.label!;
+      label.querySelector('span')!.textContent = anchor.dataset.label!;
+      label.querySelector('img')!.src = anchor.querySelector('img')!.src;
+      label.href = anchor.href;
       label.hidden = false;
       canvas.style.cursor = 'pointer';
     }
-    const gap = touch ? 38 : 17;
+    label.classList.toggle('touch', touch);
+    if (touch) {
+      label.classList.toggle('above', clientY > innerHeight - 120);
+      label.style.left = label.style.top = '';
+      return;
+    }
+    const gap = 17;
     const left = Math.min(clientX - label.offsetWidth / 2, innerWidth - label.offsetWidth - 10);
     const top = clientY - label.offsetHeight - gap;
     label.style.left = `${Math.max(10, left)}px`;
@@ -124,6 +141,10 @@ export async function mountRoom(
   gallery.addEventListener('scroll', reset, { passive: true });
   menu.addEventListener('toggle', reset);
   window.addEventListener('blur', reset);
+  window.addEventListener('pagehide', reset);
+  document.addEventListener('pointerdown', (event) => {
+    if (event.target !== canvas && !label.contains(event.target as Node)) reset();
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') reset();
   });

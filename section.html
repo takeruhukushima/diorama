@@ -3,17 +3,27 @@
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6efdc" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f1e3" />
     <title>__TITLE__ — Takeru Fukushima</title>
     <link rel="icon" href="/mon.svg" />
+    <link rel="stylesheet" href="/src/study.css" />
     <link rel="stylesheet" href="/src/section.css" />
+    <noscript><style>#open-menu, #content > .note { display: none; }</style></noscript>
   </head>
   <body data-page="__PAGE__">
-    <main>
+    <div class="gallery" aria-hidden="true">
+      <div class="room"><img src="/edo-preview.webp" width="1350" height="900" alt="" /></div>
+      <div class="crest"><img src="/mon.svg" width="48" height="48" alt="" /></div>
+    </div>
+    <a class="shade" href="../" aria-label="書斎に戻る" tabindex="-1"></a>
+    <main class="sheet">
+      <div class="bar">
+        <button id="open-menu" type="button" aria-haspopup="dialog" aria-controls="menu">← 目次</button>
+        <a class="close" href="../" aria-label="書斎に戻る" title="書斎に戻る"></a>
+      </div>
       <header>
-        <a class="back" href="../">← 書斎に戻る</a>
-        <img src="/mon.svg" width="34" height="34" alt="" />
+        <div class="object"><!-- page-object --></div>
         <h1>__TITLE__</h1>
       </header>
       <div id="content" aria-busy="true" aria-live="polite">
@@ -21,6 +31,7 @@
         <noscript><p class="note">このページは JavaScript で AT Protocol の PDS からデータを読み込みます。</p></noscript>
       </div>
     </main>
+    <!-- room-menu -->
     <script type="module" src="/src/section.ts"></script>
   </body>
 </html>
