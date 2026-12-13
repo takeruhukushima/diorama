@@ -1,0 +1,7 @@
+<!-- MAGI -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100" fill="#bc9343">
+  <path opacity=".09" d="M300 18H151a6 6 0 0 0 0 12h43a5 5 0 0 1 0 10H84a7 7 0 0 0 0 14h87a5 5 0 0 1 0 10h-39a5 5 0 0 0 0 10h168Z"/>
+  <path opacity=".13" d="M300 52H202a5 5 0 0 0 0 10h28a4 4 0 0 1 0 8H81a6 6 0 0 0 0 12h219Z"/>
+  <path fill="none" stroke="#b4944f" opacity=".35" stroke-linecap="round" d="M300 34H214M221 48H57M42 48H26M132 60H90M148 88H57M300 88h-35"/>
+</svg>
+<!-- /MAGI -->

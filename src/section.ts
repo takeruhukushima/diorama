@@ -1,9 +1,16 @@
 // MAGI
 import { DID, appview, getRecord, listRecords, t, type Rec } from './atproto';
 import { formatDate, formatDateTime, h, link, note, safeUrl, section } from './dom';
+import { menu } from './menu';
 
 const content = document.querySelector<HTMLElement>('#content')!;
 const page = document.body.dataset.page ?? '';
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || event.isComposing || menu.open) return;
+  if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+  document.querySelector<HTMLAnchorElement>('main .close')!.click();
+});
 
 const employment: Record<string, string> = {
   internship: 'インターン', fullTime: '正社員', partTime: 'パートタイム', contract: '契約', freelance: 'フリーランス',

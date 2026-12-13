@@ -37,14 +37,33 @@ function clientMetadata(base: string) {
   }, null, 2);
 }
 
-const fill = (html: string, slug: string, label: string) =>
-  html.replaceAll('__TITLE__', label).replaceAll('__PAGE__', slug);
+type Destination = typeof destinations[number];
+
+function navigation(base: string) {
+  const links = destinations.map(({ object, label, prop, slug, url }) => `
+    <a href="${url ?? `${base}${slug}/`}" data-object="${object}" data-label="${label}">
+      <img src="${base}objects/${object}.webp" alt="" width="44" height="44" />
+      <span>${label}</span><small>${prop}</small>
+    </a>`).join('');
+  return `
+    <dialog id="menu" aria-labelledby="menu-title">
+      <div class="sheet">
+        <div class="bar">
+          <h2 id="menu-title">書斎の目次</h2>
+          <form method="dialog"><button class="close" aria-label="目次を閉じる" autofocus></button></form>
+        </div>
+        <nav id="links" aria-label="書斎のリンク一覧">${links}</nav>
+      </div>
+    </dialog>`;
+}
+
+function fill(html: string, page: Destination, base: string) {
+  return html.replaceAll('__TITLE__', page.label).replaceAll('__PAGE__', page.slug!)
+    .replace('<!-- page-object -->', `<img src="${base}objects/${page.object}.webp" alt="${page.prop}" />`);
+}
 
 export function roomPages(): Plugin {
-  const links = destinations.map(({ object, prop, label, slug, url }) =>
-    `<a href="${url ?? `./${slug}/`}" data-object="${object}" data-label="${label}">${label}<small>${prop}</small></a>`,
-  ).join('\n');
-  const pages = new Map(destinations.flatMap(({ slug, label }) => slug ? [[`${slug}/`, { slug, label }]] : []));
+  const pages = new Map(destinations.filter(page => page.slug).map(page => [`${page.slug}/`, page]));
   let base = '/';
 
   return {
@@ -53,7 +72,7 @@ export function roomPages(): Plugin {
     configResolved(config) {
       base = config.base;
     },
-    transformIndexHtml: (html) => html.replace('<!-- room-links -->', links),
+    transformIndexHtml: (html) => html.replace('<!-- room-menu -->', navigation(base)),
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
         const path = request.url?.split('?')[0] ?? '';
@@ -65,7 +84,7 @@ export function roomPages(): Plugin {
         if (!target) return next();
         try {
           const template = readFileSync(resolve(server.config.root, 'section.html'), 'utf8');
-          const html = await server.transformIndexHtml(request.url!, fill(template, target.slug, target.label));
+          const html = await server.transformIndexHtml(request.url!, fill(template, target, base));
           response.setHeader('Content-Type', 'text/html; charset=utf-8');
           response.end(html);
         } catch (error) {
@@ -80,8 +99,8 @@ export function roomPages(): Plugin {
         if (template?.type !== 'asset') throw new Error('section.html was not built');
         const html = String(template.source);
         delete bundle['section.html'];
-        for (const [path, { slug, label }] of pages) {
-          this.emitFile({ type: 'asset', fileName: `${path}index.html`, source: fill(html, slug, label) });
+        for (const [path, page] of pages) {
+          this.emitFile({ type: 'asset', fileName: `${path}index.html`, source: fill(html, page, base) });
         }
         this.emitFile({ type: 'asset', fileName: 'client-metadata.json', source: clientMetadata(base) });
       },
