@@ -153,6 +153,19 @@ function stamp(value: string) {
 const shortId = (did: string) => did.split(':').at(-1)!.slice(-8);
 const threadKey = (uri: string) => uri.replace('at://', '').replace('/app.bsky.feed.post/', '/');
 
+/** The post's own page on Bluesky (bsky.app accepts a DID in place of the handle). */
+function bskyUrl(uri: string) {
+  const [, , did, , rkey] = uri.split('/');
+  return `https://bsky.app/profile/${did}/post/${rkey}`;
+}
+
+function bskyLink(uri: string, label: string, text = 'Bluesky') {
+  return h('a', {
+    class: 'bsky', href: bskyUrl(uri), rel: 'noopener', target: '_blank',
+    title: label, 'aria-label': text === label ? undefined : label,
+  }, text);
+}
+
 function anchors(text: string) {
   const parts: (Node | string)[] = [];
   let last = 0;
@@ -309,7 +322,9 @@ async function showList() {
     threads.sort((x, y) => y.updatedAt.localeCompare(x.updatedAt));
     list.replaceChildren(...(threads.length ? threads.map((thread, i) => h('li', {},
       h('a', { href: `?t=${threadKey(thread.root.uri)}` }, `${i + 1}: ${title(thread.root)} (${thread.posts.length})`),
-      h('span', { class: 'updated' }, stamp(thread.updatedAt)),
+      h('span', { class: 'meta' },
+        h('span', { class: 'updated' }, stamp(thread.updatedAt)),
+        bskyLink(thread.root.uri, `「${title(thread.root)}」を Bluesky で開く`)),
     )) : [h('li', { class: 'note' }, `スレッドはまだありません。#${TAG} を付けて Bluesky に投稿すると、ここに並びます。`)]));
     more.hidden = source.done;
     limitNote.hidden = !source.limited;
@@ -362,11 +377,13 @@ async function showThread(key: string) {
     h('dt', { id: `res-${i + 1}` },
       h('span', { class: 'num' }, `${i + 1}`), ' 名前：',
       h('a', { class: 'name', href: `https://bsky.app/profile/${post.author.did}`, rel: 'noopener', target: '_blank' }, post.author.displayName || post.author.handle),
-      ` ：${stamp(post.record.createdAt)} ID:${shortId(post.author.did)}`),
+      ` ：${stamp(post.record.createdAt)} ID:${shortId(post.author.did)} `,
+      bskyLink(post.uri, `${i + 1} 番のレスを Bluesky で開く`)),
     h('dd', {}, body(post)),
   ]));
   root.append(
     h('h2', { class: 'thread-title' }, title(thread.root)),
+    h('p', { class: 'thread-meta' }, bskyLink(thread.root.uri, 'このスレを Bluesky で開く', 'このスレを Bluesky で開く')),
     list,
     h('div', { class: 'reply-dock' },
       authBar(),

@@ -51,6 +51,7 @@ const articles: Record<string, string> = {
 
 - `#3lue-ch` が付いた、返信ではない投稿をスレとして扱います（Bluesky アプリから投稿したものも並びます）
 - 一覧と本文は Bluesky の公開 API（`searchPosts`、`getPostThread`）から取得します。閲覧にログインは不要です
+- 各スレ・各レスに、Bluesky の該当投稿へのリンクを付けています
 - AT Protocol OAuth でログインすると、スレ立て・返信ができます。投稿は本人の PDS に保存されます
   - 求める権限は `repo:app.bsky.feed.post?action=create`（投稿の作成）だけです
   - スレ立て時は本文末尾に `#3lue-ch` を自動で付けます
