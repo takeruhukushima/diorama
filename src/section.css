@@ -1,0 +1,151 @@
+/* MAGI */
+:root {
+  --paper: #f6efdc;
+  --ink: #1c3b51;
+  --text: #221c15;
+  --muted: #6d5f4c;
+  --rule: #c9b18a;
+  color: var(--text);
+  background: var(--paper);
+  font: 1rem/1.85 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, 'Noto Serif JP', serif;
+}
+
+body { margin: 0; }
+
+main {
+  box-sizing: border-box;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(28px, 8vh, 72px) 16px 96px;
+}
+
+header { margin-bottom: 2rem; }
+header img { display: block; margin: 1.6rem 0 .4rem; }
+
+h1 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  line-height: 1.5;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: .4em;
+}
+
+h2 {
+  font-weight: 500;
+  font-size: 1.15rem;
+  margin: 2.4rem 0 .8rem;
+  padding-left: .6em;
+  border-left: 3px solid var(--rule);
+}
+
+a { color: var(--ink); text-underline-offset: .25em; overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.back { font-size: .95rem; }
+
+.note { color: var(--muted); }
+.sub, .when { color: var(--muted); font-size: .88rem; }
+.pre { white-space: pre-line; }
+
+.profile { display: flex; gap: 1.2rem; align-items: center; margin-bottom: 1rem; }
+.profile img { border-radius: 50%; flex: none; box-shadow: 0 0 0 1px var(--rule); }
+.profile p { margin: 0; }
+.name { font-size: 1.3rem; }
+
+.entries, .timeline, .tags, .links { list-style: none; padding: 0; margin: 0; }
+.entries li, .timeline li {
+  display: flex;
+  flex-direction: column;
+  padding: .8rem 0;
+  border-bottom: 1px dashed #d8c7a8;
+}
+ol.entries { counter-reset: n; }
+.entries strong, .timeline strong { font-weight: 600; }
+
+.timeline li { position: relative; padding-left: 1.4rem; border-bottom: 0; border-left: 1px solid var(--rule); margin-left: .4rem; }
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 1.25rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tags li { border: 1px solid var(--rule); border-radius: 2px; padding: 0 .6em; font-size: .9rem; }
+.links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
+
+/* 3lue-ch: 2ch のように質素に */
+body.board main { max-width: 52rem; }
+body.board { font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif; line-height: 1.7; }
+body.board h1 { font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif; }
+
+.auth { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; font-size: .9rem; margin: 0 0 1rem; }
+input, textarea, button { font: inherit; color: inherit; }
+input, textarea {
+  box-sizing: border-box;
+  background: #fffaf0;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: .35em .5em;
+}
+.auth input { flex: 1 1 12rem; min-width: 0; }
+button {
+  background: #efe4cc;
+  border: 1px solid #a98f63;
+  border-radius: 2px;
+  padding: .3em .9em;
+  cursor: pointer;
+}
+button:hover { background: #e6d6b4; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+.post-form { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.4rem; }
+.post-form .row { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.post-form button { margin-left: auto; }
+.counter { font-size: .8rem; color: var(--muted); }
+.counter.over { color: #a3261b; }
+.status { font-size: .85rem; color: var(--muted); }
+
+.thread-list { list-style: none; padding: 0; margin: 0; }
+.thread-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .3rem 0; border-bottom: 1px dotted #d8c7a8; }
+.updated { font-size: .82rem; color: var(--muted); }
+
+.thread-title { color: #a3261b; border: 0; padding: 0; font-size: 1.2rem; }
+.thread { margin: 0; }
+.thread dt { margin-top: 1.1rem; font-size: .9rem; color: var(--muted); overflow-wrap: anywhere; scroll-margin-top: 1rem; }
+.thread dt:target + dd, .thread dt:target { background: #efe4cc; }
+.thread .num { color: var(--text); font-weight: 600; }
+.thread .name { color: #2f6b3a; font-size: inherit; font-weight: 600; text-decoration: none; }
+.thread dd { margin: .2rem 0 0; }
+.res-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.anchor { text-decoration: none; }
+
+.reply-dock {
+  position: sticky;
+  bottom: 0;
+  margin: 2rem -16px -96px;
+  padding: .8rem 16px calc(.8rem + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+}
+.reply-dock .post-form { margin: 0; }
+.reply-dock .auth { margin: 0 0 .5rem; }
+.nav { margin: 0 0 1rem; }
+/* /MAGI */
+/* MAGI */
+.article { line-height: 2; }
+.article h2, .article h3, .article h4 { border: 0; padding: 0; }
+.article blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid var(--rule); color: var(--muted); }
+.article img { max-width: 100%; height: auto; }
+.article figure { margin: 1.5rem 0; }
+.article pre { overflow-x: auto; background: #efe4cc; padding: .8rem; }
+.article hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+/* /MAGI */
+/* MAGI */
+.more { display: block; margin: 1.2rem auto 0; }
+.more[hidden] { display: none; }
+/* /MAGI */

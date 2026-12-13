@@ -1,0 +1,17 @@
+# MAGI
+.DS_Store
+*.blend[0-9]*
+__pycache__/
+node_modules/
+dist/
+.void/
+.void-wrangler.jsonc
+.cloudflare/
+.wrangler/
+.env*
+.dev.vars*
+# Blender の元データと参考画像は手元だけに置く（重いので履歴に入れない）
+blender/*.blend
+blender/*.png
+blender/*.jpeg
+# /MAGI

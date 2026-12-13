@@ -1,0 +1,17 @@
+<!-- MAGI -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 48 48">
+  <circle r="23" fill="#1b1711"/>
+  <g fill="none" stroke="#efd198" stroke-width="1.6">
+    <circle r="20"/>
+    <g id="petals">
+      <ellipse cy="-10" rx="2.6" ry="6.4"/>
+      <ellipse cy="10" rx="2.6" ry="6.4"/>
+    </g>
+    <use href="#petals" transform="rotate(36)"/>
+    <use href="#petals" transform="rotate(72)"/>
+    <use href="#petals" transform="rotate(108)"/>
+    <use href="#petals" transform="rotate(144)"/>
+    <circle r="3" fill="#efd198"/>
+  </g>
+</svg>
+<!-- /MAGI -->
