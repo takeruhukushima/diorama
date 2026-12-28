@@ -26,24 +26,16 @@
 | からくり | OSS 一覧 | `id.career.openSourceContribution` |
 | 書類の束 | Blog | `site.standard.publication` / `site.standard.document`（leaflet.pub） |
 | 青い蝶 | 3lue-ch 掲示板 | `app.bsky.feed.post`（`#3lue-ch`） |
-| 小判と紋所 | DeSci と AT Protocol | leaflet.pub の記事 1 本（準備中） |
-| DNA とコイルの装置 | 核酸医療と磁気ハイパーサーミア | leaflet.pub の記事 1 本（準備中） |
-| 刀 | 特設記事 | leaflet.pub の記事 1 本（準備中） |
+| 小判と紋所 | DeSciとATProtocol | [Leaflet で読む](https://takeruf.leaflet.pub/3n5plyx66p22t) |
+| DNA とコイルの装置 | 磁気ハイパーサーミアと核酸医療 | [Leaflet で読む](https://takeruf.leaflet.pub/3n5plwe2wyk2t) |
+| 刀 | 武器 | [Leaflet で読む](https://takeruf.leaflet.pub/3n5pm2pzfk22t) |
 | 「武」の掛け軸 | 個人サイトのトップ | https://takeruhukushima.github.io/ |
 
 PDS の場所は DID（`did:plc:nmhfq335cddnwt4ovrq4gzsm`）のドキュメントから毎回解決します。データが空・取得できないときは、その旨を表示します。
 
-### 特設記事を載せる
+### 特設記事を差し替える
 
-leaflet.pub に記事を書いたら、`src/section.ts` の `articles` にその記事の AT URI を入れます。本文は `src/leaflet.ts` が描画し、ページの見出しは記事のタイトルになります。
-
-```ts
-const articles: Record<string, string> = {
-  desci: 'at://did:plc:.../site.standard.document/<rkey>',
-  research: '',
-  katana: '',
-};
-```
+`src/section.ts` の `articles` に記事のレコードキー（`site.standard.document` の AT URI の末尾）を入れ、`site/pages.ts` の該当する `label` を更新します。ページの見出しと本文は PDS から読み込み、末尾に Leaflet の原文へのリンクを表示します。
 
 ## 3lue-ch 掲示板
 

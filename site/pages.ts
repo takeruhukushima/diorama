@@ -11,9 +11,9 @@ const destinations = [
   { object: 'karakuri', prop: 'からくり', label: 'OSS 一覧', slug: 'oss' },
   { object: 'documents', prop: '書類の束', label: 'Blog', slug: 'blog' },
   { object: 'blue_butterfly', prop: '青い蝶', label: '3lue-ch 掲示板', slug: '3lue-ch' },
-  { object: 'coin_casket', prop: '小判と紋所', label: 'DeSci と AT Protocol', slug: 'desci' },
-  { object: 'dna_coil_device', prop: '実験装置', label: 'ハイパーサーミアと核酸医療', slug: 'research' },
-  { object: 'katana', prop: '刀', label: '刀の特設記事', slug: 'katana' },
+  { object: 'coin_casket', prop: '小判と紋所', label: 'DeSciとATProtocol', slug: 'desci' },
+  { object: 'dna_coil_device', prop: '実験装置', label: '磁気ハイパーサーミアと核酸医療', slug: 'research' },
+  { object: 'katana', prop: '刀', label: '武器', slug: 'katana' },
   { object: 'scroll_take', prop: '掛け軸', label: '個人サイトのトップ', url: 'https://takeruhukushima.github.io/' },
 ];
 
