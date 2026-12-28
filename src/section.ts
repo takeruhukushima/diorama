@@ -128,20 +128,15 @@ function empty<T>(items: T[], render: (items: T[]) => Node, what: string) {
   return items.length ? render(items) : note(`${what}は PDS にまだありません。`);
 }
 
-/**
- * 特設記事：leaflet.pub に投稿した site.standard.document を1本ずつ表示する。
- * 記事ができたら at://did:plc:.../site.standard.document/<rkey> をここに入れる。
- */
-const articles: Record<string, string> = {
-  desci: '',
-  research: '',
-  katana: '',
+// takeruf.leaflet.pub の特設記事に対応する site.standard.document のレコードキー
+const articles = {
+  desci: '3n5plyx66p22t',
+  research: '3n5plwe2wyk2t',
+  katana: '3n5pm2pzfk22t',
 };
 
-async function article(slug: string) {
-  const uri = articles[slug];
-  if (!uri) return [note('準備中です。')];
-  const record = await getRecord(uri);
+async function article(slug: keyof typeof articles) {
+  const record = await getRecord(`at://${DID}/site.standard.document/${articles[slug]}`);
   if (!record) return [note('記事を取得できませんでした。')];
   const doc = record.value;
   const publication = doc.site ? (await getRecord(doc.site))?.value : undefined;
@@ -154,7 +149,7 @@ async function article(slug: string) {
   const { renderDocument } = await import('./leaflet');
   return [
     doc.publishedAt && h('p', { class: 'sub' }, formatDateTime(doc.publishedAt).split(' ')[0]),
-    await renderDocument(doc, uri.split('/')[2]),
+    await renderDocument(doc, DID),
     original && h('p', { class: 'sub' }, link(original, 'leaflet.pub で読む')),
   ];
 }
